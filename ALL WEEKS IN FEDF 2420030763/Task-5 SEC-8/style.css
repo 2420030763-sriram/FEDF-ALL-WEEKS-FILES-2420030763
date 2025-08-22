@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #007BFF;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 4px;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+    }
+    .valid {
+      border-color: green !important;
+    }
+    .invalid {
+      border-color: red !important;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007BFF;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <form id="myForm">
+    <h2>Registration Form</h2>
+
+    <div class="form-group">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" required>
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+      <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" required>
+      <div class="error" id="phoneError"></div>
+    </div>
+
+    <button type="submit">Register</button>
+    <div class="success" id="successMessage"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('myForm');
+    const fullname = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const phone = document.getElementById('phone');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Name validation
+      if (fullname.value.trim() === "") {
+        document.getElementById('nameError').textContent = "Name is required";
+        fullname.classList.add("invalid");
+        valid = false;
+      } else {
+        document.getElementById('nameError').textContent = "";
+        fullname.classList.remove("invalid");
+        fullname.classList.add("valid");
+      }
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.value.match(emailPattern)) {
+        document.getElementById('emailError').textContent = "Enter a valid email";
+        email.classList.add("invalid");
+        valid = false;
+      } else {
+        document.getElementById('emailError').textContent = "";
+        email.classList.remove("invalid");
+        email.classList.add("valid");
+      }
+
+      // Password validation
+      const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&]).{6,}$/;
+      if (!password.value.match(passwordPattern)) {
+        document.getElementById('passwordError').textContent = 
+          "Password must be 6+ chars, include a number & special char";
+        password.classList.add("invalid");
+        valid = false;
+      } else {
+        document.getElementById('passwordError').textContent = "";
+        password.classList.remove("invalid");
+        password.classList.add("valid");
+      }
+
+      // Phone validation
+      if (!phone.value.match(/^[0-9]{10}$/)) {
+        document.getElementById('phoneError').textContent = "Enter a valid 10-digit phone number";
+        phone.classList.add("invalid");
+        valid = false;
+      } else {
+        document.getElementById('phoneError').textContent = "";
+        phone.classList.remove("invalid");
+        phone.classList.add("valid");
+      }
+
+      // Final check
+      if (valid) {
+        successMessage.textContent = "Form submitted successfully!";
+        form.reset();
+        fullname.classList.remove("valid");
+        email.classList.remove("valid");
+        password.classList.remove("valid");
+        phone.classList.remove("valid");
+      }
+    });
+  </script>
+</body>
+</html>
